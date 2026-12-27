@@ -37,17 +37,18 @@ bot.on('text', async (ctx) => {
 
     if (/^\d{13}$/.test(text)) {
         try {
-            const studentData = await Seating.findOne({ rollNo: text });
+            const studentData = await Seating.find({ rollNo: text });
 
-            if (studentData) {
-                const reply = `✅ *Seating Found!*\n\n` +
-                              `*Roll No:* ${studentData.rollNo}\n` +
-                              `*Subject:* ${studentData.subject || 'N/A'}\n` +
-                              `*Room:* ${studentData.room || 'N/A'}\n\n` +
-                              `Best of luck for your exam!`;
-                ctx.replyWithMarkdown(reply);
+            if (studentData.length) {
+                let reply = `✅ *Seating Found!*\n\n` + `*Roll No:* ${studentData[0].rollNo}\n`
+                for (const item of studentData) {
+                    reply += `*Subject:* ${item.subject || 'N/A'}\n` +
+                        `*Room:* ${item.room || 'N/A'}\n\n`
+                }
+                reply += `Best of luck for your exam!`;
+                await ctx.replyWithMarkdown(reply);
             } else {
-                ctx.reply("❌ Roll Number not found in the current seating plan.");
+                await ctx.reply("❌ Roll Number not found in the current seating plan.");
             }
         } catch (error) {
             console.error(error);
