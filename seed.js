@@ -19,12 +19,17 @@ async function seedDatabase() {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('✅ Connected!');
 
-        console.log('Clearing old data...');
-        await Seating.deleteMany({}); 
-
-        console.log('Reading seating_plan.json...');
-        const rawData = fs.readFileSync('seating_plan.json', 'utf-8');
+        const file=process.argv[2]||"seating_plan.json"
+        console.log(`Reading ${file}...`);
+        const rawData = fs.readFileSync(file, 'utf-8');
         const seatingData = JSON.parse(rawData);
+
+        if(!Array.isArray(seatingData)||seatingData.length === 0){
+            throw new Error("No seating records found.Old data preserved")
+        }
+
+        console.log('Clearing old data...');
+        await Seating.deleteMany({});
 
         console.log(`Inserting ${seatingData.length} student records...`);
         await Seating.insertMany(seatingData);
