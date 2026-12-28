@@ -1,9 +1,6 @@
 require('dotenv').config()
-const mongoose=require('mongoose')
-
-const Seating=mongoose.model('Seating',new mongoose.Schema({
-    rollNo:String,subject:String,room:String
-}))
+const mongoose = require('mongoose');
+const Seating=require('./models/Seating')
 
 async function run() {
     await mongoose.connect(process.env.MONGO_URI)

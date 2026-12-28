@@ -20,8 +20,9 @@ A student sends their 13-digit AKTU roll number to a Telegram bot, which replies
    PORT=        # optional, default 3000
    ```
 3. Add data as `seating_plan.json`. To extract it from a PDF, install `google-genai` and `PyPDF2`, set `GEMINI_API_KEY`, set the PDF filename in `extract.py`, then run `python extract.py`.
-4. `node seed.js` (replaces all existing records)
-5. `node index.js`
+4. To try it with fake data: `node seed.js sample_data.json` (use a test database, as this replaces all records).
+5. `node seed.js` (replaces all existing records)
+6. `node index.js`
 
 ## Known limitations
 - Date and timing are not shown yet.
