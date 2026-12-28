@@ -1,17 +1,9 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const fs = require('fs');
+const { match } = require('assert');
 
-// Define the schema to match your JSON data
-const seatingSchema = new mongoose.Schema({
-    rollNo: { type: String, required: true, index: true }, // Indexed for fast bot queries
-    subject: String,
-    room: String,
-    date: String,
-    timing: String
-});
-
-const Seating = mongoose.model('Seating', seatingSchema);
+const Seating=require('./models/Seating')
 
 async function seedDatabase() {
     try {
@@ -26,6 +18,10 @@ async function seedDatabase() {
 
         if(!Array.isArray(seatingData)||seatingData.length === 0){
             throw new Error("No seating records found.Old data preserved")
+        }
+
+        for(const record of seatingData){
+            await new Seating(record).validate()
         }
 
         console.log('Clearing old data...');

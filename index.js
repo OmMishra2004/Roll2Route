@@ -3,18 +3,11 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { Telegraf } = require('telegraf');
 
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Define the MongoDB Schema
-const seatingSchema = new mongoose.Schema({
-    rollNo: String,
-    subject: String,
-    room: String,
-    date: String,
-    timing: String
-});
-const Seating = mongoose.model('Seating', seatingSchema);
+const Seating=require('./models/Seating')
 
 // Connect to Database
 mongoose.connect(process.env.MONGO_URI)
