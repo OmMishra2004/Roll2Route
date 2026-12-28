@@ -1,3 +1,6 @@
 node_modules/
 .env
 venv/
+seating_plan*.json
+*.pdf
+test_schedule_1.jpeg
