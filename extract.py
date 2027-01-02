@@ -24,6 +24,7 @@ def extract_batched_schedule(file_path):
     Return ONLY a valid, flat JSON array of objects with keys: "rollNo", "subject", "room", "date", "timing".
     Output pure JSON, no markdown blocks.
     """
+    failed=[]
 
     for i in range(0, total_pages, batch_size):
         end_page = min(i + batch_size, total_pages)
@@ -61,8 +62,10 @@ def extract_batched_schedule(file_path):
             
         except json.JSONDecodeError:
             print(f"-> [!] JSON Error on batch {i + 1}-{end_page}.")
+            failed.append(f"{i + 1}-{end_page}")
         except Exception as e:
             print(f"-> [!] API Error on batch {i + 1}-{end_page}: {e}")
+            failed.append(f"{i + 1}-{end_page}")
             
         if os.path.exists(temp_filename):
             os.remove(temp_filename)
@@ -71,6 +74,9 @@ def extract_batched_schedule(file_path):
         if end_page < total_pages:
             time.sleep(5)
 
+    if failed:
+        print(f"Not saved. Failed pages:{', '.join(failed)}. Old seating_plan.json kept")
+        return 
     print(f"\nSaving all {len(all_student_records)} records to seating_plan.json...")
     with open('seating_plan.json', 'w') as f:
         json.dump(all_student_records, f, indent=4)
